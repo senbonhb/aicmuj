@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AIC MUJ website
 
-## Getting Started
+Next.js (App Router, TypeScript, Tailwind v4, Motion) build of the AIC MUJ Figma design.
 
-First, run the development server:
+## Run it
 
-```bash
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the address it prints (http://localhost:3000, or the next free port if 3000 is busy).
+To pick a port yourself: `npm run dev -- --port 3107`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production build: `npm run build` then `npm start`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Forms (Apply, Contact, Subscribe)
 
-## Learn More
+Forms send through [Web3Forms](https://web3forms.com). Get a free access key there, then put it in `.env.local`:
 
-To learn more about Next.js, take a look at the following resources:
+```
+NEXT_PUBLIC_WEB3FORMS_KEY=your-access-key
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Restart the dev server after changing it. Without a key the forms show a "not connected yet" error.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pages
 
-## Deploy on Vercel
+`/` home, `/programmes`, `/startups`, `/facilities`, `/events`, `/about`, `/team`, `/partners`, `/contact`, `/apply`
+(`/apply?programme=incubation` preselects a programme).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Content still to confirm with AIC
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Names, numbers, startups, events, mentors and partners are placeholders. Shared data lives in `src/lib/site.ts`;
+page copy lives in each `src/app/*/page.tsx`. Photos are in `public/media/`; dashed boxes mark where real photos go.

@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   AIC MUJ design tokens (from the Figma file's colour variables)
+   ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #f3f6fa;
+  --color-sky: #7baedf;
+  --color-sky-soft: #e4effa;
+  --color-sky-panel: #cfe2f5;
+  --color-ink: #141210;
+  --color-ink-soft: #22324a;
+  --color-navy: #0c1b2e;
+  --color-accent: #e8650f;
+  --color-mustard: #e3b341;
+  --color-terracotta: #c8654a;
+  --color-cloud: #f8f6f1;
+  --color-line: #dce3ec;
+  --color-fold: #e2e8f0;
+  --color-go: #2f7a4f;
+
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-cloud: 0 10px 24px 0 rgb(31 64 107 / 0.16), 0 3px 0 0 #d4e0ed;
+  --shadow-lift: 0 18px 40px -12px rgb(12 27 46 / 0.28);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sine: cubic-bezier(0.45, 0, 0.55, 1);
+
+  --animate-marquee-left: marquee-left var(--marquee-duration, 30s) linear infinite;
+  --animate-marquee-right: marquee-right var(--marquee-duration, 40s) linear infinite;
+  --animate-grid-drift: grid-drift 6s linear infinite;
+  --animate-nudge: nudge 1.6s var(--ease-sine) infinite;
+  --animate-float: float 2.2s var(--ease-sine) infinite;
+  --animate-bob: bob 1.6s var(--ease-sine) infinite;
+  --animate-sweep: sweep 8s linear infinite;
+  --animate-ring: ring-spin 120s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s var(--ease-sine) infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: -44px 0; }
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes sweep-down {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+@keyframes ring-spin {
+  from { transform: translateZ(var(--ring-z)) rotateY(0deg); }
+  to { transform: translateZ(var(--ring-z)) rotateY(-360deg); }
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(47 122 79 / 0.45); }
+  50% { box-shadow: 0 0 0 6px rgb(47 122 79 / 0); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Drifting grid paper used behind tabbed panels */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.45) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: 0 0;
+}
+
+/* Hide scrollbars on swipe rows while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pause any marquee while the pointer is over it */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
